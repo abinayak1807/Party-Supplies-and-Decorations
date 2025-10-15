@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+         .hero-section {
+      position: relative;
+      width: 100%;
+      min-height: 335px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+    }
+    .hero-bg {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      filter: blur(1px) brightness(1.15);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 52px 16px 36px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-title {
+      color: #fff;
+      font-weight: 700;
+      font-size: 2.5em;
+      margin-bottom: 44px;
+      margin-top: 0;
+      line-height: 1.13;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 16px #0008;
+    }
+    .hero-form {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+    .custom-dropdown {
+      position: relative;
+      min-width: 220px;
+      outline: none;
+      z-index: 10;
+    }
+    .dropdown-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 8px;
+      border: none;
+      background: #fff;
+      color: #888;
+      font-size: 1.12em;
+      text-align: left;
+      box-shadow: 0 1px 8px #0002;
+      cursor: pointer;
+      position: relative;
+    }
+    .dropdown-btn:after {
+      content: '';
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: #bcbcbc transparent transparent transparent;
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: 52px;
+      width: 100%;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 7px 28px rgba(0,0,0,0.14);
+      border: 1px solid #eee;
+      z-index: 99;
+      max-height: 460px;
+      overflow-y: auto;
+      
+    }
+    .dropdown-menu div {
+      padding: 13px 21px;
+      cursor: pointer;
+      font-size: 1.09em;
+      color: #333;
+      border-bottom: 1px solid #f3f3f3;
+      text-align: left;
+    }
+    .dropdown-menu div:last-child {
+      border-bottom: none;
+    }
+    .dropdown-menu div:hover {
+      background: #f3f6ff;
+      color: #1b539b;
+    }
+    .custom-dropdown:focus-within .dropdown-menu,
+    .custom-dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+    .hero-form button[type="submit"] {
+      min-width: 140px;
+      padding: 15px 0;
+      border-radius: 8px;
+      background: #b3b3b3;
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.11em;
+      letter-spacing: 0.3px;
+      box-shadow: 0 1px 8px #0002;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .hero-form button[type="submit"]:hover {
+      background: #9d9d9d;
+    }
+
+    @media (max-width: 900px) {
+      .hero-title { font-size: 1.63em; margin-bottom: 30px; }
+      .custom-dropdown { min-width: 170px; }
+      .hero-form { gap: 12px; }
+    }
+    @media (max-width: 600px) {
+      .hero-content { padding: 28px 6vw 13vw 6vw; }
+      .custom-dropdown { min-width: 90vw; max-width: 350px;}
+      .dropdown-menu { font-size: 0.99em; }
+      .dropdown-btn { font-size: 1em; }
+      .hero-form button[type="submit"] { min-width: 110px; font-size: 0.99em;}
+    } 
+    .filter-bar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 12px;
+  background: #fff;
+  justify-content: space-evenly;
+}
+
+.filter-bar select, .filter-bar button {
+  height: 48px;
+  min-width: 210px;
+  background: #fff;
+  color: #807f7f;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  font-size: 17px;
+  padding-left: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.filter-bar select:focus {
+  border-color: #979292;
+}
+
+.filter-bar button {
+  background: #bdbdbd;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  min-width: 120px;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .filter-bar {
+    flex-direction: column;
+    gap: 12px;
+    padding: 8px;
+  }
+  .filter-bar select, .filter-bar button {
+    min-width: 100%;
+  }
+}
+ :root {
+      --bg: #ffffff;
+      --text: #222;
+      --muted: #6b6b6b;
+      --accent: #00b4d8;
+      --card-shadow: 0 6px 18px rgba(10,10,10,0.06);
+      --card-radius: 12px;
+      --gap: 20px;
+      --max-width: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    .body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .view-all {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap);
+    }
+
+    .card {
+      background: #fff;
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card .explore {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(255,255,255,0.85);
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .card-content {
+      padding: 14px 16px 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .rating {
+      font-size: 0.9rem;
+      color: #000;
+    }
+
+    .rating span {
+      color: var(--muted);
+    }
+
+    .capacity {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .image-wrapper {
+      position: relative;
+    }
+
+    @media (max-width: 992px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    </style>
+</head>
+<body>
+   <!--Header-->
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <div class="logo-row">
+        <span class="logo-one" onclick="window.location.href='index.html'">O</span><span class="logo-ne" onclick="window.location.href='index.html'">ne</span>
+      </div>
+      <div class="logo-sub" onclick="window.location.href='index.html'">Event</div>
+    </div>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle-label">
+      <span></span><span></span><span></span>
+    </label>
+    <ul class="navbar-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="venue.html">Venue</a></li>
+      <li><a href="suppliers.html">Suppliers</a></li>
+      <li><a href="media.html">Media</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="signup.html">Sign Up</a></li>
+    </ul>
+  </nav>
+    <!--Hero Banner-->
+ <div class="hero-section">
+    <img class="hero-bg" src="images/Rectangle 9 (2).png" alt="wedding background">
+    <div class="hero-content">
+      <h1 class="hero-title">Our Wedding Venue.</h1>
+      <form class="hero-form" autocomplete="off">
+        <div class="custom-dropdown" tabindex="0">
+          <button type="button" class="dropdown-btn">Select Category</button>
+          <div class="dropdown-menu">
+            <div>Decorators</div>
+            <div>Venue Planners</div>
+            <div>Choreographers</div>
+            <div>Makeup Artist</div>
+            <div>Bar Services</div>
+            <div>Designers</div>
+            <div>Celebrant</div>
+            <div>Honeymoon</div>
+            <div>Photographer</div>
+            <div>Videographer</div>
+          </div>
+        </div>
+        <div class="custom-dropdown" tabindex="0">
+          <button type="button" class="dropdown-btn">Select Location</button>
+          <div class="dropdown-menu">
+            <div>Chennai</div>
+            <div>Mumbai</div>
+            <div>Madurai</div>
+            <div>Delhi</div>
+            <div>Dubai</div>
+            <div>Kanniyakumari</div>
+            <div>Tirunelveli</div>
+            <div>Bangalore</div>
+            <div>Tiruvananthapuram</div>
+            <div>Kochi</div>
+          </div>
+        </div>
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+  <!--dropdown-->
+  <div class="filter-bar">
+  <select>
+    <option disabled selected>No. of Guests</option>
+    <option>10-50</option>
+    <option>51-100</option>
+    <option>101-200</option>
+    <option>201-500</option>
+    <option>500+</option>
+  </select>
+  <select>
+    <option disabled selected>Venue Type</option>
+    <option>Banquet Hall</option>
+    <option>Resort</option>
+    <option>Hotel</option>
+    <option>Lawn</option>
+    <option>Conference Hall</option>
+  </select>
+  <select>
+    <option disabled selected>Space Preference</option>
+    <option>Indoor</option>
+    <option>Outdoor</option>
+    <option>Rooftop</option>
+    <option>Poolside</option>
+    <option>Garden</option>
+  </select>
+  <select>
+    <option disabled selected>Rating</option>
+    <option>5 Stars</option>
+    <option>4 Stars & Above</option>
+    <option>3 Stars & Above</option>
+    <option>Any Rating</option>
+  </select>
+  <button type="button">Search</button>
+</div>
+<!---->
+<div class="body">
+ <div class="container">
+    <div class="section-header">
+      <h2>Wedding Venues</h2>
+      <a href="#" class="view-all">View All (22)</a>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- Row 1 -->
+      <div class="card">
+        <div class="image-wrapper">
+          <img src="i3/Rectangle 6-1.png" alt="ASD Venue Chennai">
+          <div class="explore">Explore</div>
+        </div>
+        <div class="card-content">
+          <h3>ASD Venue, Chennai</h3>
+          <div class="rating">★★★★★ 5 <span>(22)</span></div>
+          <div class="capacity">Upto 500 Guests</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-wrapper">
+          <img src="i3/Rectangle 6-2.png" alt="CVY Venue Chennai">
+          <div class="explore">Explore</div>
+        </div>
+        <div class="card-content">
+          <h3>CVY Venue, Chennai</h3>
+          <div class="rating">★★★★★ 5 <span>(22)</span></div>
+          <div class="capacity">Upto 500 Guests</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-wrapper">
+          <img src="i3/Rectangle 6-3.png" alt="KLM Venue Chennai">
+          <div class="explore">Explore</div>
+        </div>
+        <div class="card-content">
+          <h3>KLM Venue, Chennai</h3>
+          <div class="rating">★★★★★ 5 <span>(22)</span></div>
+          <div class="capacity">Upto 500 Guests</div>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="card">
+        <div class="image-wrapper">
+          <img src="i3/Rectangle 6-4.png" alt="EC Resort Kanniya Kumari">
+          <div class="explore">Explore</div>
+        </div>
+        <div class="card-content">
+          <h3>EC RESORT, Kanniya Kumari</h3>
+          <div class="rating">★★★★★ 5 <span>(22)</span></div>
+          <div class="capacity">Upto 500 Guests</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-wrapper">
+          <img src="i3/Rectangle 6-5.png" alt="FGT Resort Madurai">
+          <div class="explore">Explore</div>
+        </div>
+        <div class="card-content">
+          <h3>FGT RESORT, Madurai</h3>
+          <div class="rating">★★★★★ 5 <span>(22)</span></div>
+          <div class="capacity">Upto 500 Guests</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-wrapper">
+          <img src="i3/Rectangle 6-6.png" alt="LO Resort Madurai">
+          <div class="explore">Explore</div>
+        </div>
+        <div class="card-content">
+          <h3>LO RESORT, Madurai</h3>
+          <div class="rating">★★★★★ 5 <span>(22)</span></div>
+          <div class="capacity">Upto 500 Guests</div>
+        </div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="card">
+        <div class="image-wrapper">
+          <img src="i3/Rectangle 6-7.png" alt="REM Resort Mumbai">
+          <div class="explore">Explore</div>
+        </div>
+        <div class="card-content">
+          <h3>REM RESORT, Mumbai</h3>
+          <div class="rating">★★★★★ 5 <span>(22)</span></div>
+          <div class="capacity">Upto 500 Guests</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-wrapper">
+          <img src="i3/Rectangle 6-8.png" alt="VBG Resort Mumbai">
+          <div class="explore">Explore</div>
+        </div>
+        <div class="card-content">
+          <h3>VBG RESORT, Mumbai</h3>
+          <div class="rating">★★★★★ 5 <span>(22)</span></div>
+          <div class="capacity">Upto 500 Guests</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-wrapper">
+          <img src="i3/Rectangle 6-9.png" alt="MNB Resort Dubai">
+          <div class="explore">Explore</div>
+        </div>
+        <div class="card-content">
+          <h3>MNB RESORT, <strong>Dubai</strong></h3>
+          <div class="rating">★★★★★ 5 <span>(22)</span></div>
+          <div class="capacity">Upto 500 Guests</div>
+        </div>
+      </div>
+
+      <!-- Row 4 -->
+      <div class="card">
+        <div class="image-wrapper">
+          <img src="i3/Rectangle 6-1.png" alt="LOE Resort Delhi">
+          <div class="explore">Explore</div>
+        </div>
+        <div class="card-content">
+          <h3>LOE RESORT, Delhi</h3>
+          <div class="rating">★★★★★ 5 <span>(22)</span></div>
+          <div class="capacity">Upto 500 Guests</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-wrapper">
+          <img src="i3/Rectangle 6-10.png" alt="SIM Resort Chennai">
+          <div class="explore">Explore</div>
+        </div>
+        <div class="card-content">
+          <h3>SIM RESORT, Chennai</h3>
+          <div class="rating">★★★★★ 5 <span>(22)</span></div>
+          <div class="capacity">Upto 500 Guests</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-wrapper">
+          <img src="i3/Rectangle 6.png" alt="SFF Resort Dubai">
+          <div class="explore">Explore</div>
+        </div>
+        <div class="card-content">
+          <h3>SFF RESORT, <strong>Dubai</strong></h3>
+          <div class="rating">★★★★★ 5 <span>(22)</span></div>
+          <div class="capacity">Upto 500 Guests</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </div>
+<!--container-->
+  <div class="card-container">
+  <img src="images/image 5.png" alt="Wedding photography" class="card-img">
+  <div class="card-content">
+    <h2>Yours Dreams, Our Dreams...</h2>
+    <p>
+      The "best" wedding photography style <br> is subjective and depends <br> on the couple's preferences.
+    </p>
+    <button class="view-btn">View</button>
+  </div>
+</div>
+<!--Footer-->
+<footer class="footer">
+  <div class="footer-cols">
+    <!-- Logo and Social Media -->
+    <div class="footer-col logo-col">
+      <div class="footer-logo">
+  <img src="images/logo.PNG" onclick="window.location.href='index.html'" alt="One Event" class="logo-img">
+</div>
+     <div class="footer-social-title">Social Media</div>
+<div class="footer-social">
+  <a href="#"><img src="images/facebook (2).png" alt="Facebook" class="social-icon"></a>
+  <a href="#"><img src="images/twitter-black-shape.png" alt="Twitter" class="social-icon"></a>
+  <a href="#"><img src="images/linkedin (2).png" alt="LinkedIn" class="social-icon"></a>
+  <a href="#"><img src="images/instagram (1).png" alt="Instagram" class="social-icon"></a>
+</div>
+</div>
+    <!-- Venues -->
+    <div class="footer-col">
+      <div class="footer-head">Venues</div>
+      <ul>
+        <li>Chennai</li>
+        <li>Mumbai</li>
+        <li>Dubai</li>
+        <li>Delhi</li>
+        <li>Madurai</li>
+        <li>Kanniyakumari</li>
+      </ul>
+    </div>
+    <!-- Suppliers -->
+    <div class="footer-col">
+      <div class="footer-head">Suppliers</div>
+      <ul>
+        <li>Photographers</li>
+        <li>Decorators</li>
+        <li>Venues Planner</li>
+        <li>Choreographers</li>
+        <li>Designers</li>
+        <li>Makeup Artists</li>
+      </ul>
+    </div>
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <div class="footer-head">Quick Links</div>
+      <ul>
+        <li>About Us</li>
+        <li>Careers</li>
+        <li>Contact Us</li>
+        <li>Privacy Policy</li>
+        <li>Terms &<br>Conditions</li>
+      </ul>
+    </div>
+    <!-- Newsletter -->
+    <div class="footer-col newsletter">
+      <div class="footer-head">Newsletter</div>
+      <div class="newsletter-text">
+        Subscribe To Get Latest<br>Media Updates
+      </div>
+      <button class="footer-btn" onclick="window.location.href='chat.html'">Live Chat</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>Made wit love by <a href="#">thecreation.design</a></div>
+  </div>
+</footer>
+</body>
+</html>

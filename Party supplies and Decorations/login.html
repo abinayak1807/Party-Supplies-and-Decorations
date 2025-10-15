@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login Page</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      background: #f8f8f8;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+    .split-container {
+      display: flex;
+      min-height: 100vh;
+    }
+    .login-left {
+      flex: 1.1;
+      background: url('images/black-background-with-wavy-lines_52683-76524.jpg') center/cover no-repeat;
+      position: relative;
+      min-width: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: grayscale(1);
+    }
+    .login-left-text {
+      position: relative;
+      color: #fff;
+      text-align: center;
+      z-index: 2;
+      width: 90%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .login-left-text h1 {
+      font-size: 2.7rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.08;
+      text-shadow: 0 2px 14px #242b;
+      letter-spacing: 0.5px;
+    }
+    .login-left-text p {
+      margin-top: 42px;
+      font-size: 1.2rem;
+      font-weight: 400;
+      letter-spacing: 0.18px;
+      text-shadow: 0 2px 12px #242b;
+    }
+    .login-right {
+      flex: 1;
+      background: #626262;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 300px;
+      padding: 0;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 36px;
+      color: #fff;
+      padding: 32px 0 32px 0;
+    }
+    .login-box h2 {
+      font-size: 1.32rem;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+    .login-welcome {
+      font-size: 0.97rem;
+      margin-bottom: 17px;
+      color: #eee;
+      line-height: 1.38;
+    }
+    .login-box input[type="email"], .login-box input[type="password"] {
+      width: 100%;
+      padding: 11px;
+      background: #555;
+      color: #eee;
+      border: 1.2px solid #aaa;
+      border-radius: 5px;
+      font-size: 1rem;
+      margin-bottom: 13px;
+      outline: none;
+    }
+    .login-box input[type="email"]:focus, .login-box input[type="password"]:focus {
+      border-color: #fff;
+      background: #444;
+    }
+    .login-remember {
+      display: flex;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .login-remember input[type="checkbox"] {
+      accent-color: #bbb;
+      margin-right: 6px;
+    }
+    .login-box label[for='remember'] {
+      font-size: 0.97rem;
+      color: #ddd;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 13px 0;
+      border: none;
+      background: #fff;
+      color: #222;
+      font-size: 1.08rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-bottom: 12px;
+      margin-top: 4px;
+      transition: background .2s,color .2s;
+    }
+    .login-btn:hover {
+      background: #222;
+      color: #fff;
+    }
+    .login-bottom {
+      text-align: center;
+      font-size: 0.97rem;
+      margin-top: 10px;
+    }
+    .login-bottom a {
+      color: #6293f7;
+      text-decoration: underline;
+      margin-left: 4px;
+    }
+    @media (max-width: 950px) {
+      .split-container {
+        flex-direction: column;
+        min-height: unset;
+      }
+      .login-left,.login-right {
+        min-width: 0;
+        width: 100%;
+        max-width: 100vw;
+        min-height: 320px;
+      }
+      .login-box {
+        margin: 42px auto;
+      }
+    }
+    @media (max-width: 700px) {
+      .login-left-text {
+        width: 95%;
+      }
+      .login-left-text h1 {
+        font-size: 2.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+   <!--Header-->
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <div class="logo-row">
+        <span class="logo-one" onclick="window.location.href='index.html'">O</span><span class="logo-ne" onclick="window.location.href='index.html'">ne</span>
+      </div>
+      <div class="logo-sub" onclick="window.location.href='index.html'">Event</div>
+    </div>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle-label">
+      <span></span><span></span><span></span>
+    </label>
+    <ul class="navbar-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="venue.html">Venue</a></li>
+      <li><a href="suppliers.html">Suppliers</a></li>
+      <li><a href="media.html">Media</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="signup.html">Sign Up</a></li>
+    </ul>
+  </nav>
+  <div class="split-container">
+    <div class="login-left">
+      <div class="login-left-text">
+        <h1>
+          We bring<br>
+          dream weddings<br>
+          to life!
+        </h1>
+        <p>Where Tranquility Meets Transformation.</p>
+      </div>
+    </div>
+    <div class="login-right">
+      <div class="login-box">
+        <h2>Login</h2>
+        <div class="login-welcome">
+          Welcome back, we are glad you're feeling beautiful today.<br>Login to continue
+        </div>
+        <form onsubmit="return showLoginAlert()">
+
+          <input type="email" placeholder="Email" required>
+          <input type="password" placeholder="Password" required>
+          <div class="login-remember">
+            <input type="checkbox" id="remember"/>
+            <label for="remember">Remember me</label>
+          </div>
+          <button type="submit" class="login-btn">Login</button>
+        </form>
+        <div class="login-bottom">
+          Already have an account? <a href="#">Register</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--Footer-->
+<footer class="footer">
+  <div class="footer-cols">
+    <!-- Logo and Social Media -->
+    <div class="footer-col logo-col">
+      <div class="footer-logo">
+  <img src="images/logo.PNG" onclick="window.location.href='index.html'" alt="One Event" class="logo-img">
+</div>
+     <div class="footer-social-title">Social Media</div>
+<div class="footer-social">
+  <a href="#"><img src="images/facebook (2).png" alt="Facebook" class="social-icon"></a>
+  <a href="#"><img src="images/twitter-black-shape.png" alt="Twitter" class="social-icon"></a>
+  <a href="#"><img src="images/linkedin (2).png" alt="LinkedIn" class="social-icon"></a>
+  <a href="#"><img src="images/instagram (1).png" alt="Instagram" class="social-icon"></a>
+</div>
+</div>
+    <!-- Venues -->
+    <div class="footer-col">
+      <div class="footer-head">Venues</div>
+      <ul>
+        <li>Chennai</li>
+        <li>Mumbai</li>
+        <li>Dubai</li>
+        <li>Delhi</li>
+        <li>Madurai</li>
+        <li>Kanniyakumari</li>
+      </ul>
+    </div>
+    <!-- Suppliers -->
+    <div class="footer-col">
+      <div class="footer-head">Suppliers</div>
+      <ul>
+        <li>Photographers</li>
+        <li>Decorators</li>
+        <li>Venues Planner</li>
+        <li>Choreographers</li>
+        <li>Designers</li>
+        <li>Makeup Artists</li>
+      </ul>
+    </div>
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <div class="footer-head">Quick Links</div>
+      <ul>
+        <li>About Us</li>
+        <li>Careers</li>
+        <li>Contact Us</li>
+        <li>Privacy Policy</li>
+        <li>Terms &<br>Conditions</li>
+      </ul>
+    </div>
+    <!-- Newsletter -->
+    <div class="footer-col newsletter">
+      <div class="footer-head">Newsletter</div>
+      <div class="newsletter-text">
+        Subscribe To Get Latest<br>Media Updates
+      </div>
+      <button class="footer-btn" onclick="window.location.href='chat.html'">Live Chat</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>Made wit love by <a href="#">thecreation.design</a></div>
+  </div>
+</footer>
+  <script>
+function showLoginAlert() {
+  alert("Login successful!");
+  return false; // prevent actual submission/reload
+}
+</script>
+
+</body>
+</html>

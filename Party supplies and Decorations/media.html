@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+.hero-section {
+      position: relative;
+      width: 100%;
+      min-height: 335px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+    }
+    .hero-bg {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      filter: blur(1px) brightness(1.15);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 52px 16px 36px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-title {
+      color: #fff;
+      font-weight: 700;
+      font-size: 2.5em;
+      margin-bottom: 44px;
+      margin-top: 0;
+      line-height: 1.13;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 16px #0008;
+      margin-left: 490px;
+    }
+
+    .media-section {
+  max-width: 1100px;
+  margin: 32px auto;
+  padding: 0 18px;
+}
+
+.media-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1.13rem;
+  margin-bottom: 14px;
+}
+
+.media-header a {
+  color: #444;
+  text-decoration: none;
+  font-size: 0.97rem;
+  font-weight: 500;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 22px;
+}
+
+.media-card {
+  background: #ededed;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.media-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  background: #fff;
+}
+
+.media-info {
+  padding: 15px 14px 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 92px;
+  justify-content: space-between;
+}
+
+.media-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.media-desc {
+  font-size: 0.97rem;
+  color: #222;
+  margin-bottom: 2px;
+}
+
+.media-read {
+  align-self: flex-end;
+  font-size: 0.96rem;
+  color: #222;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.media-read:hover {
+  text-decoration: underline;
+}
+
+.media-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 17px;
+}
+
+.media-page {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #e5e5e5;
+  color: #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.media-page.active {
+  background: #222;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .media-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .media-grid {
+    grid-template-columns: 1fr;
+  }
+  .media-card {
+    width: 98vw;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+    </style>
+</head>
+<body>
+   <!--Header-->
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <div class="logo-row">
+        <span class="logo-one" onclick="window.location.href='index.html'">O</span><span class="logo-ne" onclick="window.location.href='index.html'">ne</span>
+      </div>
+      <div class="logo-sub" onclick="window.location.href='index.html'">Event</div>
+    </div>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle-label">
+      <span></span><span></span><span></span>
+    </label>
+    <ul class="navbar-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="venue.html">Venue</a></li>
+      <li><a href="suppliers.html">Suppliers</a></li>
+      <li><a href="media.html">Media</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="signup.html">Sign Up</a></li>
+    </ul>
+  </nav>
+      <!--Hero Banner-->
+ <div class="hero-section">
+    <img class="hero-bg" src="images/image 12.png" alt="wedding background">
+    <div class="hero-content">
+      <h1 class="hero-title">We Bring <br><br> Dream Wedding <br><br> to Life!</h1>
+      </div>
+    </div>
+    <!---->
+<div class="media-section">
+  <div class="media-header">
+    <span>Latest Media</span>
+    <a href="#">View All (100)</a>
+  </div>
+  <div class="media-grid">
+    <!-- Card 1 -->
+    <div class="media-card">
+      <img src="i3/Rectangle 6-1.png" alt="Outdoor Venue">
+      <div class="media-info">
+        <div class="media-title">Outdoor Venue</div>
+        <div class="media-desc">Latest updates for new venue, also</div>
+        <a href="#" class="media-read">Read More</a>
+      </div>
+    </div>
+    <!--  cards -->
+    <div class="media-card">
+      <img src="i3/Rectangle 6-2.png" alt="Outdoor Venue">
+      <div class="media-info">
+        <div class="media-title">Outdoor Venue</div>
+        <div class="media-desc">Latest updates for new venue, also</div>
+        <a href="#" class="media-read">Read More</a>
+      </div>
+    </div>
+    <div class="media-card">
+      <img src="i3/Rectangle 6-3.png" alt="Outdoor Venue">
+      <div class="media-info">
+        <div class="media-title">Outdoor Venue</div>
+        <div class="media-desc">Latest updates for new venue, also</div>
+        <a href="#" class="media-read">Read More</a>
+      </div>
+    </div>
+    <div class="media-card">
+      <img src="i3/Rectangle 6-4.png" alt="Outdoor Venue">
+      <div class="media-info">
+        <div class="media-title">Outdoor Venue</div>
+        <div class="media-desc">Latest updates fpr new venue, also</div>
+        <a href="#" class="media-read">Read More</a>
+      </div>
+    </div>
+    <div class="media-card">
+      <img src="i3/Rectangle 6-5.png" alt="Outdoor Venue">
+      <div class="media-info">
+        <div class="media-title">Outdoor Venue</div>
+        <div class="media-desc">Latest updates for new venue, also</div>
+        <a href="#" class="media-read">Read More</a>
+      </div>
+    </div>
+    <div class="media-card">
+      <img src="i3/Rectangle 6-6.png" alt="Outdoor Venue">
+      <div class="media-info">
+        <div class="media-title">Outdoor Venue</div>
+        <div class="media-desc">Latest updates for new venue, also</div>
+        <a href="#" class="media-read">Read More</a>
+      </div>
+    </div>
+    <div class="media-card">
+      <img src="i3/Rectangle 6-7.png" alt="Outdoor Venue">
+      <div class="media-info">
+        <div class="media-title">Outdoor Venue</div>
+        <div class="media-desc">Latest updates fpr new venue, also</div>
+        <a href="#" class="media-read">Read More</a>
+      </div>
+    </div>
+    <div class="media-card">
+      <img src="i3/Rectangle 6-8.png" alt="Outdoor Venue">
+      <div class="media-info">
+        <div class="media-title">Outdoor Venue</div>
+        <div class="media-desc">Latest updates fpr new venue, also</div>
+        <a href="#" class="media-read">Read More</a>
+      </div>
+    </div>
+    <div class="media-card">
+      <img src="i3/Rectangle 6-9.png" alt="Outdoor Venue">
+      <div class="media-info">
+        <div class="media-title">Outdoor Venue</div>
+        <div class="media-desc">Latest updates for new venue, also</div>
+        <a href="#" class="media-read">Read More</a>
+      </div>
+    </div>
+  </div>
+  <div class="media-pagination">
+    <span class="media-page">1</span>
+    <span class="media-page active">2</span>
+    <span class="media-page">...</span>
+    <span class="media-page">20</span>
+  </div>
+</div>
+
+
+    <!--container-->
+  <div class="card-container">
+  <img src="i3/Rectangle 6-2.png" alt="Wedding photography" class="card-img">
+  <div class="card-content">
+    <h2>Yours Dreams, Our Dreams...</h2>
+    <p>
+      The "best" wedding photography style <br> is subjective and depends <br> on the couple's preferences.
+    </p>
+    <button class="view-btn">View</button>
+  </div>
+</div>
+<!--Footer-->
+<footer class="footer">
+  <div class="footer-cols">
+    <!-- Logo and Social Media -->
+    <div class="footer-col logo-col">
+      <div class="footer-logo">
+  <img src="images/logo.PNG" onclick="window.location.href='index.html'" alt="One Event" class="logo-img">
+</div>
+     <div class="footer-social-title">Social Media</div>
+<div class="footer-social">
+  <a href="#"><img src="images/facebook (2).png" alt="Facebook" class="social-icon"></a>
+  <a href="#"><img src="images/twitter-black-shape.png" alt="Twitter" class="social-icon"></a>
+  <a href="#"><img src="images/linkedin (2).png" alt="LinkedIn" class="social-icon"></a>
+  <a href="#"><img src="images/instagram (1).png" alt="Instagram" class="social-icon"></a>
+</div>
+</div>
+    <!-- Venues -->
+    <div class="footer-col">
+      <div class="footer-head">Venues</div>
+      <ul>
+        <li>Chennai</li>
+        <li>Mumbai</li>
+        <li>Dubai</li>
+        <li>Delhi</li>
+        <li>Madurai</li>
+        <li>Kanniyakumari</li>
+      </ul>
+    </div>
+    <!-- Suppliers -->
+    <div class="footer-col">
+      <div class="footer-head">Suppliers</div>
+      <ul>
+        <li>Photographers</li>
+        <li>Decorators</li>
+        <li>Venues Planner</li>
+        <li>Choreographers</li>
+        <li>Designers</li>
+        <li>Makeup Artists</li>
+      </ul>
+    </div>
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <div class="footer-head">Quick Links</div>
+      <ul>
+        <li>About Us</li>
+        <li>Careers</li>
+        <li>Contact Us</li>
+        <li>Privacy Policy</li>
+        <li>Terms &<br>Conditions</li>
+      </ul>
+    </div>
+    <!-- Newsletter -->
+    <div class="footer-col newsletter">
+      <div class="footer-head">Newsletter</div>
+      <div class="newsletter-text">
+        Subscribe To Get Latest<br>Media Updates
+      </div>
+      <button class="footer-btn" onclick="window.location.href='chat.html'">Live Chat</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>Made wit love by <a href="#">thecreation.design</a></div>
+  </div>
+</footer>
+</body>
+</html>

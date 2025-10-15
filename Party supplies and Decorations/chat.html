@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>One Event Chat Landing</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background: #fcfcf6;
+      font-family: 'Montserrat', Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      color: #121212;
+    }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 50px 0 40px;
+    }
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+    }
+    .whatsapp-btn {
+      background: #20b152;
+      color: #fff;
+      font-size: 1em;
+      font-weight: 500;
+      padding: 7px 22px 7px 16px;
+      border: none;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+    }
+    .navbar-links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      margin-left: 70px;
+    }
+    .navbar-links a, .navbar-links span {
+      color: #171717;
+      text-decoration: none;
+      font-size: 1em;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+    }
+    .navbar-right {
+      display: flex;
+      align-items: center;
+    }
+    .download-btn {
+      background: #20b152;
+      color: #fff;
+      font-size: 1em;
+      font-weight: 500;
+      padding: 10px 42px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+    }
+    .logo-section {
+      margin: 70px 0 0 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    .logo-img {
+      width: 320px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 18px #eee;
+      padding: 16px 18px;
+    }
+    .center-content {
+      display: flex;
+      justify-content: center;
+      margin-top: 34px;
+      margin-bottom: 55px;
+    }
+    .chat-btn {
+      background: #20b152;
+      color: #fff;
+      font-size: 1.07em;
+      padding: 12px 38px;
+      border: none;
+      border-radius: 18px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 2px 10px #d6efdfbd;
+    }
+    .center-footer {
+      text-align: center;
+      font-size: 1.07em;
+      margin: 25px 0 0 0;
+      color: #171717;
+    }
+    @media (max-width: 860px) {
+      .navbar {
+        flex-direction: column;
+        gap: 14px;
+        padding: 22px 8px 0 8px;
+      }
+      .navbar-links {
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-left: 0;
+      }
+      .logo-img {
+        width: 98vw;
+        min-width: 190px;
+        max-width: 340px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="navbar-left">
+      <button class="whatsapp-btn">
+        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+      </button>
+      <div class="navbar-links">
+        <a href="#">Features</a>
+        <span>&#9662;</span>
+        <a href="#">Privacy</a>
+        <a href="#">Help Center</a>
+        <a href="#">Blog</a>
+        <a href="#">For Business</a>
+        <a href="#">Apps</a>
+      </div>
+    </div>
+    <div class="navbar-right">
+      <button class="download-btn">Download</button>
+    </div>
+  </div>
+  <div class="logo-section">
+    <img src="images/logo.PNG" alt="One Event Logo" class="logo-img">
+  </div>
+  <div class="center-content">
+    <button class="chat-btn">Continue With Chat</button>
+  </div>
+  <div class="center-footer">
+    Don’t have WhatsApp yet ?
+  </div>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+.hero-section {
+      position: relative;
+      width: 100%;
+      min-height: 335px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+    }
+    .hero-bg {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      filter: blur(1px) brightness(1.15);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 52px 16px 36px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-title {
+      color: #fff;
+      font-weight: 700;
+      font-size: 2.5em;
+      margin-bottom: 44px;
+      margin-top: 0;
+      line-height: 1.13;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 16px #0008;
+      margin-left: 490px;
+    }
+
+   .about-section {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 18px;
+}
+
+.about-left {
+  flex: 1;
+  min-width: 300px;
+}
+
+.about-left h2 {
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.about-left p {
+  font-size: 1.06rem;
+  color: #222;
+  line-height: 1.65;
+}
+
+.about-right {
+  flex: 1;
+  max-width: 480px;
+  display: flex;
+  justify-content: center;
+}
+
+.about-right img {
+  width: 100%;
+  max-width: 460px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+/* Responsive for mobile/tablet */
+@media (max-width: 900px) {
+  .about-section {
+    flex-direction: column;
+    gap: 22px;
+    align-items: stretch;
+  }
+  .about-right {
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+  .about-right img {
+    max-width: 100%;
+  }
+}
+.stats-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f3f3f3;
+  padding: 32px 0 18px 0;
+  gap: 10px;
+}
+.stats-item {
+  flex: 1;
+  text-align: center;
+  min-width: 130px;
+}
+.stats-main {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 7px;
+  letter-spacing: 1px;
+}
+.stats-label {
+  font-size: 1.13rem;
+  color: #111;
+  font-weight: 400;
+}
+@media (max-width: 700px) {
+  .stats-row {
+    flex-direction: column;
+    gap: 15px;
+    padding: 22px 0 8px 0;
+  }
+}
+.offer-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 18px;
+}
+.offer-image {
+  flex: 1;
+  min-width: 320px;
+  display: flex;
+  align-items: center;
+}
+.offer-image img {
+  width: 100%;
+  max-width: 470px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+.offer-content {
+  flex: 1;
+}
+.offer-content h2 {
+  font-size: 1.45rem;
+  margin-bottom: 13px;
+  font-weight: 600;
+}
+.offer-content p {
+  font-size: 1.06rem;
+  color: #222;
+  line-height: 1.62;
+}
+@media (max-width: 900px) {
+  .offer-section {
+    flex-direction: column;
+    gap: 22px;
+  }
+  .offer-image img {
+    max-width: 100%;
+  }
+}
+.who-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 38px;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 18px;
+}
+.who-left {
+  flex: 1;
+  min-width: 300px;
+}
+.who-left h2 {
+  font-size: 1.45rem;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.who-left p {
+  font-size: 1.07rem;
+  color: #222;
+  line-height: 1.62;
+}
+.who-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  max-width: 480px;
+}
+.who-right img {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+@media (max-width: 900px) {
+  .who-section {
+    flex-direction: column;
+    gap: 22px;
+  }
+  .who-right {
+    max-width: 100%;
+  }
+  .who-right img {
+    max-width: 100%;
+  }
+}
+
+    </style>
+</head>
+<body>
+   <!--Header-->
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <div class="logo-row">
+        <span class="logo-one" onclick="window.location.href='index.html'">O</span><span class="logo-ne" onclick="window.location.href='index.html'">ne</span>
+      </div>
+      <div class="logo-sub" onclick="window.location.href='index.html'">Event</div>
+    </div>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle-label">
+      <span></span><span></span><span></span>
+    </label>
+    <ul class="navbar-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="venue.html">Venue</a></li>
+      <li><a href="suppliers.html">Suppliers</a></li>
+      <li><a href="media.html">Media</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="signup.html">Sign Up</a></li>
+    </ul>
+  </nav>
+      <!--Hero Banner-->
+ <div class="hero-section">
+    <img class="hero-bg" src="images/image 11.png" alt="wedding background">
+    <div class="hero-content">
+      <h1 class="hero-title">We Bring <br><br> Dream Wedding <br><br> to Life!</h1>
+      </div>
+    </div>
+   <!---->
+    <div class="about-section">
+  <div class="about-left">
+    <h2>About Us</h2>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborom.
+      <br><br>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+    </p>
+  </div>
+  <div class="about-right">
+    <img src="images/image 7.png" alt="About Us">
+  </div>
+</div>
+<!---->
+<div class="stats-row">
+  <div class="stats-item">
+    <div class="stats-main">10,000</div>
+    <div class="stats-label">Wedding Vendors</div>
+  </div>
+  <div class="stats-item">
+    <div class="stats-main">20,000</div>
+    <div class="stats-label">Annual Weddings</div>
+  </div>
+  <div class="stats-item">
+    <div class="stats-main">1,000</div>
+    <div class="stats-label">Wedding Venues</div>
+  </div>
+  <div class="stats-item">
+    <div class="stats-main">1.5 M</div>
+    <div class="stats-label">Monthly Followers</div>
+  </div>
+</div>
+<!---->
+<div class="offer-section">
+  <div class="offer-image">
+    <img src="images/image 8.png" alt="What We Offer">
+  </div>
+  <div class="offer-content">
+    <h2>What We Offer?</h2>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.<br><br>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    </p>
+  </div>
+</div>
+<!---->
+<div class="who-section">
+  <div class="who-left">
+    <h2>Who We Are?</h2>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<br>
+      Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.<br>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+    </p>
+  </div>
+  <div class="who-right">
+    <img src="images/image 9.png" alt="Who We Are">
+  </div>
+</div>
+
+
+    <!--container-->
+  <div class="card-container">
+  <img src="images/image 10.png" alt="Wedding photography" class="card-img">
+  <div class="card-content">
+    <h2>Yours Dreams, Our Dreams...</h2>
+    <p>
+      The "best" wedding photography style <br> is subjective and depends <br> on the couple's preferences.
+    </p>
+    <button class="view-btn">View</button>
+  </div>
+</div>
+<!--Footer-->
+<footer class="footer">
+  <div class="footer-cols">
+    <!-- Logo and Social Media -->
+    <div class="footer-col logo-col">
+      <div class="footer-logo">
+  <img src="images/logo.PNG" onclick="window.location.href='index.html'" alt="One Event" class="logo-img">
+</div>
+     <div class="footer-social-title">Social Media</div>
+<div class="footer-social">
+  <a href="#"><img src="images/facebook (2).png" alt="Facebook" class="social-icon"></a>
+  <a href="#"><img src="images/twitter-black-shape.png" alt="Twitter" class="social-icon"></a>
+  <a href="#"><img src="images/linkedin (2).png" alt="LinkedIn" class="social-icon"></a>
+  <a href="#"><img src="images/instagram (1).png" alt="Instagram" class="social-icon"></a>
+</div>
+</div>
+    <!-- Venues -->
+    <div class="footer-col">
+      <div class="footer-head">Venues</div>
+      <ul>
+        <li>Chennai</li>
+        <li>Mumbai</li>
+        <li>Dubai</li>
+        <li>Delhi</li>
+        <li>Madurai</li>
+        <li>Kanniyakumari</li>
+      </ul>
+    </div>
+    <!-- Suppliers -->
+    <div class="footer-col">
+      <div class="footer-head">Suppliers</div>
+      <ul>
+        <li>Photographers</li>
+        <li>Decorators</li>
+        <li>Venues Planner</li>
+        <li>Choreographers</li>
+        <li>Designers</li>
+        <li>Makeup Artists</li>
+      </ul>
+    </div>
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <div class="footer-head">Quick Links</div>
+      <ul>
+        <li>About Us</li>
+        <li>Careers</li>
+        <li>Contact Us</li>
+        <li>Privacy Policy</li>
+        <li>Terms &<br>Conditions</li>
+      </ul>
+    </div>
+    <!-- Newsletter -->
+    <div class="footer-col newsletter">
+      <div class="footer-head">Newsletter</div>
+      <div class="newsletter-text">
+        Subscribe To Get Latest<br>Media Updates
+      </div>
+      <button class="footer-btn" onclick="window.location.href='chat.html'">Live Chat</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>Made wit love by <a href="#">thecreation.design</a></div>
+  </div>
+</footer>
+</body>
+</html>
